@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberline Tactics — Hold the Ashen Ford</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <h1>⚔ Emberline Tactics</h1>
+  <p class="tagline">Five regulars. Six raiders. One ford. Hold the west bank.</p>
+  <div id="phase" class="phase player">Round 1 — Your move</div>
+</header>
+
+<div id="turn-order" aria-label="Turn order"></div>
+
+<main id="layout">
+  <section id="board-wrap">
+    <canvas id="board" width="720" height="576"></canvas>
+    <div id="overlay" hidden>
+      <h2 id="overlay-title">Victory</h2>
+      <p id="overlay-text"></p>
+      <button id="overlay-restart" type="button">Play again (R)</button>
+    </div>
+  </section>
+
+  <aside id="side">
+    <div id="unit-card" class="panel"></div>
+    <div id="preview" class="panel"></div>
+    <div id="actions">
+      <button id="end-turn" type="button">End turn ⏎ (E)</button>
+      <button id="wait" type="button">Wait (W)</button>
+      <button id="restart" type="button">Restart (R)</button>
+      <button id="help-btn" type="button">Help (H)</button>
+      <button id="mute" type="button">Sound on (M)</button>
+    </div>
+    <div id="log" class="panel" aria-label="Battle log"></div>
+  </aside>
+</main>
+
+<footer id="keys">
+  Click unit → blue tile moves · red frame is range · click marked enemy to strike ·
+  Cleric clicks a wounded ally to mend · <b>Tab</b> next unit · <b>W</b> wait ·
+  <b>E</b> end turn · arrows + <b>Enter</b> also play · <b>H</b> help
+</footer>
+
+<div id="help" hidden>
+  <div id="help-card">
+    <h2>How to hold the ford</h2>
+    <p>Defeat all six Ash Company raiders before they drop your five regulars.
+    Each round, every one of your units may <b>move</b> (blue tiles) and then
+    <b>strike</b> an enemy inside its red range frame — or strike first and
+    stay put. Press <b>End turn</b> and the raiders answer.</p>
+    <ul>
+      <li><b>Forest</b> — cover: shots into the trees lose 25 hit. Costs 2 to enter.</li>
+      <li><b>Hill</b> — high ground: +10 hit shooting down; archers gain +1 range.</li>
+      <li><b>River &amp; ruin walls</b> — impassable. Funnel the brute.</li>
+      <li><b>Flank</b> — attack with an ally on the far side: +15 hit.
+        Pip the Scout adds +5 damage on a flank.</li>
+      <li><b>Guard</b> — allies beside Bram (or the Ash Captain) take 3 less damage.</li>
+      <li><b>Splash</b> — Sella's ember bolt burns enemies beside her target.</li>
+      <li><b>Mend</b> — Odile clicks a wounded ally in range to heal 13 HP.</li>
+    </ul>
+    <p>Hover any enemy in range: the preview shows hit chance, damage, and
+    every reason behind the numbers. A miss in the log explains itself too.</p>
+    <p class="keys-line">Mouse, or arrow keys + Enter · Tab cycles units ·
+    W wait · E end turn · R restart · M mute · Esc deselect</p>
+    <button id="help-close" type="button">Back to the ford (H)</button>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
